@@ -13,7 +13,7 @@
 
 volatile uint16_t time = start;
 
-int8_t read_time()
+int8_t read_time(void)
 {
     static enum btn qB = HIGH;
 
@@ -76,6 +76,11 @@ int8_t read_time()
     case FALL:
         qB = LOW;
         break;
+
+    default:
+    		input = 0;
+    		qB = HIGH;
+    		break;
     }
 
     return input;
@@ -83,12 +88,17 @@ int8_t read_time()
 
 uint16_t Raise_Lower_Time(void)
 {
+
+	if (time > 1000U) { time = 1000U; } /* If time somehow gets higher, set to 1000*/
+
 	 for(uint16_t i = 0; i < 1234; i++)
 		      {
 		          ;
 		      }
 
 	  int8_t input = read_time();
+
+	  if ((input < -1) || (input > 1)) { return time; } /*If input other than 1 or 0, return, impossible case*/
 
 	  if((input == 1) && (time<100))
 	  {
